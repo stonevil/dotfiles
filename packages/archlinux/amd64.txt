@@ -1,0 +1,4 @@
+https://archive.archlinux.org/packages/l/linux/linux-7.2.15.arch1-1-x86_64.pkg.tar.zst
+https://archive.archlinux.org/packages/l/linux/linux-7.2.15.arch1-1-x86_64.pkg.tar.zst.sig
+https://archive.archlinux.org/packages/l/linux-headers/linux-headers-7.2.15.arch1-1-x86_64.pkg.tar.zst
+https://archive.archlinux.org/packages/l/linux-headers/linux-headers-7.2.15.arch1-1-x86_64.pkg.tar.zst.sig
