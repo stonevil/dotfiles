@@ -867,7 +867,7 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 		"aur/localsend-cli-bin",
 	]
 	post.arch = [
-		"systemctl --user enable syncthing.service",
+		"sudo systemctl enable --now syncthing@${USER}.service",
 	]
 
 [data.tags.syncTools]
