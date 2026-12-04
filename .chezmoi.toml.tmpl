@@ -735,14 +735,19 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 	enabled = {{ if or ($limaCli) ($virtCli) ($virtTools) }} true {{ else }} false {{ end }}
 	darwin = [
 		"qemu",
+		"swtpm",
 	]
 	arch = [
 		"extra/qemu-full",
+		"extra/edk2-ovmf",
 		"extra/swtpm",
 		"extra/virtiofsd",
 	]
 	fedora = [
 		"qemu",
+		"edk2-ovmf",
+		"swtpm",
+		"swtpm-tools",
 		"virtiofsd",
 	]
 
