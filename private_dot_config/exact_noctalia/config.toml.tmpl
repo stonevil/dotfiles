@@ -2,7 +2,7 @@
 	vim:ft=toml.gotexttmpl
 */ -}}
 
-config_version = 14
+config_version = 20
 
 [bar.default]
 end = [
@@ -24,9 +24,10 @@ shadow = false
 start = [ "launcher", "workspaces" ]
 font_family = {{ .env.font | quote }}
 background_opacity = {{ .env.opacity }}
+capsule_radius = 0
 
 [battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0"]
-warning_threshold = 10
+warning_threshold = 15
 
 [brightness]
 enable_ddcutil = true
@@ -36,6 +37,7 @@ icon_size = 32
 magnification = false
 radius = 0
 shadow = false
+background_opacity = {{ .env.opacity }}
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -151,7 +153,7 @@ corner_radius_scale = 0.0
 font_family = {{ .env.font | quote }}
 telemetry_enabled = false
 settings_show_advanced = true
-settings_window_translucent = true
+settings_window_translucent = false
 
     [shell.animation]
     enabled = false
@@ -174,6 +176,11 @@ wallpaper_scheme = "vibrant"
     [theme.templates]
     enable_builtin_templates = false
     enable_community_templates = false
+
+[wallpaper]
+directory = {{ (joinPath .chezmoi.homeDir ".local/share/wallpapers") | quote }}
+directory_dark = {{ (joinPath .chezmoi.homeDir ".local/share/wallpapers") | quote }}
+directory_light = {{ (joinPath .chezmoi.homeDir ".local/share/wallpapers") | quote }}
 
 [wallpaper.default]
 path = {{ (joinPath .chezmoi.homeDir ".local/share/wallpapers/Alex_Zedra.jpg") | quote }}
