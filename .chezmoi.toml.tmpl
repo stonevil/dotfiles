@@ -240,18 +240,20 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 
 {{ $tabs := 2 }}
 {{ $shellPath := "/bin/zsh" }}
-{{ $opacity := 0.85 }}
-{{ $opacityInactive := 0.7 }}
+{{ $opacity := float64 0.85 }}
+{{ $opacityInactive := float64 0.7 }}
 {{ $dimInactive := false }}
-{{ $dimStrength := 0.5 }}
+{{ $dimStrength := float64 0.5 }}
+{{ $wallpaperPath := (joinPath .chezmoi.homeDir ".local/share/wallpapers/default.png") | quote }}
 
 {{ if hasKey . "env" }}
 	{{ if hasKey .env "tabs" }}{{ $tabs = int64 .env.tabs }}{{ end }}
 	{{ if hasKey .env "shellPath" }}{{ $shellPath = .env.shellPath }}{{ end }}
-	{{ if hasKey .env "opacity" }}{{ $opacity = .env.opacity }}{{ end }}
-	{{ if hasKey .env "opacityInactive" }}{{ $opacityInactive = .env.opacityInactive }}{{ end }}
+	{{ if hasKey .env "opacity" }}{{ $opacity = float64 .env.opacity }}{{ end }}
+	{{ if hasKey .env "opacityInactive" }}{{ $opacityInactive = float64 .env.opacityInactive }}{{ end }}
 	{{ if hasKey .env "dimInactive" }}{{ $dimInactive = .env.dimInactive }}{{ end }}
-	{{ if hasKey .env "dimStrength" }}{{ $dimStrength = .env.dimStrength }}{{ end }}
+	{{ if hasKey .env "dimStrength" }}{{ $dimStrength = float64 .env.dimStrength }}{{ end }}
+	{{ if hasKey .env "wallpaperPath" }}{{ $wallpaperPath = .env.wallpaperPath }}{{ end }}
 {{ end }}
 
 {{ $tabs = promptInt "WARNING: default tabs width" (int64 $tabs) }}
@@ -261,6 +263,7 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 {{ $dimInactive = (promptBool "WARNING: dim inactive windows" $dimInactive) }}
 {{ if $dimInactive }}
 {{ $dimStrength = (promptString "WARNING: dim inactive windows stregth, choose between 0.1 and 1.0" ($dimStrength | toString)) }}
+# {{ $wallpaperPath = (promptString "WARNING: path to wallpaper" ($wallpaperPath | toString)) }}
 {{ end }}
 
 # Set user information
