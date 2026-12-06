@@ -22,7 +22,8 @@ position = "bottom"
 radius = 0
 shadow = false
 start = [ "launcher", "workspaces" ]
-font_family = {{ .theme.font | quote }}
+font_family = {{ print .theme.font " Nerd Font" | quote }}
+
 background_opacity = {{ .theme.opacity }}
 capsule_radius = 0
 
@@ -150,7 +151,7 @@ enabled = [
 
 [shell]
 corner_radius_scale = 0.0
-font_family = {{ .theme.font | quote }}
+font_family = {{ print .theme.font " Nerd Font" | quote }}
 telemetry_enabled = false
 settings_show_advanced = true
 settings_window_translucent = false

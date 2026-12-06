@@ -34,31 +34,31 @@ vim:ft=xml.gotexttmpl
 		<dropShadows>no</dropShadows>
 		<dropShadowsOnTiled>no</dropShadowsOnTiled>
 		<font place="ActiveWindow">
-			<name>{{ join .theme.font " Nerd Font" }}</name>
+			<name>{{ print .theme.font " Nerd Font" }}</name>
 			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="InactiveWindow">
-			<name>{{ join .theme.font " Nerd Font" }}</name>
+			<name>{{ print .theme.font " Nerd Font" }}</name>
 			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="MenuHeader">
-			<name>{{ join .theme.font " Nerd Font" }}</name>
+			<name>{{ print .theme.font " Nerd Font" }}</name>
 			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="MenuItem">
-			<name>{{ join .theme.font " Nerd Font" }}</name>
+			<name>{{ print .theme.font " Nerd Font" }}</name>
 			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="OnScreenDisplay">
-			<name>{{ join .theme.font " Nerd Font" }}</name>
+			<name>{{ print .theme.font " Nerd Font" }}</name>
 			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
 			<slant>normal</slant>
 			<weight>normal</weight>
