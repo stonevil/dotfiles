@@ -35,17 +35,44 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 {{ $email = (promptStringOnce . "email" "What is your email address" $email) | quote }}
 
 
+{{ $tabs := 2 }}
+{{ $shellPath := "/bin/zsh" }}
+
+{{ if hasKey . "env" }}
+	{{ if hasKey .env "tabs" }}{{ $tabs = int64 .env.tabs }}{{ end }}
+	{{ if hasKey .env "shellPath" }}{{ $shellPath = .env.shellPath }}{{ end }}
+{{ end }}
+
+{{ $tabs = promptInt "WARNING: default tabs width" (int64 $tabs) }}
+{{ $shellPath = (promptString "WARNING: path to shell. Path should be absolute path to the already installed shell!" $shellPath) | quote }}
+
+
 {{ $themeDarkMode := true }}
 {{ $themeName := "catppuccin" }}
 {{ $themeCatppuccinVariants := list "mocha" "macchiato" "frappe" }}
 {{ $themeVariant := "mocha" }}
 {{ $themeBlackout := true }}
+{{ $opacity := float64 0.85 }}
+{{ $opacityInactive := float64 0.7 }}
+{{ $dimInactive := false }}
+{{ $dimStrength := float64 0.5 }}
+{{ $fontsList := list "FiraCode" "Iosevka" "MartianMono" "RobotoMono" "JetBrainsMono" "IntelOneMono" }}
+{{ $font := "JetBrainsMono" }}
+{{ $fontSize := 15 }}
+{{ $wallpaperPath := joinPath .chezmoi.homeDir ".local/share/wallpapers/default.png" }}
 
 {{ if hasKey . "theme" }}
+	{{ if hasKey .theme "font" }}{{ $font = .theme.font }}{{ end }}
+	{{ if hasKey .theme "fontSize" }}{{ $fontSize = .theme.fontSize }}{{ end }}
 	{{ if hasKey .theme "darkMode" }}{{ $themeDarkMode = .theme.darkMode }}{{ end }}
 	{{ if hasKey .theme "name" }}{{ $themeName = .theme.name }}{{ end }}
 	{{ if hasKey .theme "variant" }}{{ $themeVariant = .theme.variant }}{{ end }}
 	{{ if hasKey .theme "blackout" }}{{ $themeBlackout = .theme.blackout }}{{ end }}
+	{{ if hasKey .theme "opacity" }}{{ $opacity = float64 .theme.opacity }}{{ end }}
+	{{ if hasKey .theme "opacityInactive" }}{{ $opacityInactive = float64 .theme.opacityInactive }}{{ end }}
+	{{ if hasKey .theme "dimInactive" }}{{ $dimInactive = .theme.dimInactive }}{{ end }}
+	{{ if hasKey .theme "dimStrength" }}{{ $dimStrength = float64 .theme.dimStrength }}{{ end }}
+	{{ if hasKey .theme "wallpaperPath" }}{{ $wallpaperPath = .theme.wallpaperPath }}{{ end }}
 {{ end }}
 
 {{ $themeDarkMode = promptBool "Are you prefer Dark Mode" $themeDarkMode }}
@@ -62,6 +89,15 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 		{{ $themeBlackout = false }}
 	{{ end }}
 {{ end }}
+{{ $opacity = (promptString "Windows opacity, choose between 0.1 and 1.0" ($opacity | toString)) }}
+{{ $opacityInactive = (promptString "Inactive windows opacity, choose between 0.1 and 1.0" ($opacityInactive | toString)) }}
+{{ $dimInactive = (promptBool "Dim inactive windows" $dimInactive) }}
+{{ if $dimInactive }}
+{{ $dimStrength = (promptString "Dim inactive windows stregth, choose between 0.1 and 1.0" ($dimStrength | toString)) }}
+{{ end }}
+{{ $font = promptChoice "TUI/GUI font" $fontsList $font }}
+{{ $fontSize = promptInt "TUI/GUI font size" (int64 $fontSize) }}
+# {{ $wallpaperPath = (promptString "Path to wallpaper" ($wallpaperPath | toString)) }}
 
 {{ $neovimCli := false }}
 {{ $terminalMultiplexer := false }}
@@ -236,34 +272,6 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 {{ if eq .chezmoi.os "linux" }}
 	{{ $security = promptBool "Enable extra security like USBGuard" $security }}
 	{{ $appFirewall = promptBool "Enable extra security like Application Firewall OpenSnitch" $appFirewall }}
-{{ end }}
-
-{{ $tabs := 2 }}
-{{ $shellPath := "/bin/zsh" }}
-{{ $opacity := float64 0.85 }}
-{{ $opacityInactive := float64 0.7 }}
-{{ $dimInactive := false }}
-{{ $dimStrength := float64 0.5 }}
-{{ $wallpaperPath := (joinPath .chezmoi.homeDir ".local/share/wallpapers/default.png") | quote }}
-
-{{ if hasKey . "env" }}
-	{{ if hasKey .env "tabs" }}{{ $tabs = int64 .env.tabs }}{{ end }}
-	{{ if hasKey .env "shellPath" }}{{ $shellPath = .env.shellPath }}{{ end }}
-	{{ if hasKey .env "opacity" }}{{ $opacity = float64 .env.opacity }}{{ end }}
-	{{ if hasKey .env "opacityInactive" }}{{ $opacityInactive = float64 .env.opacityInactive }}{{ end }}
-	{{ if hasKey .env "dimInactive" }}{{ $dimInactive = .env.dimInactive }}{{ end }}
-	{{ if hasKey .env "dimStrength" }}{{ $dimStrength = float64 .env.dimStrength }}{{ end }}
-	{{ if hasKey .env "wallpaperPath" }}{{ $wallpaperPath = .env.wallpaperPath }}{{ end }}
-{{ end }}
-
-{{ $tabs = promptInt "WARNING: default tabs width" (int64 $tabs) }}
-{{ $shellPath = (promptString "WARNING: path to shell. Path should be absolute path to the already installed shell!" $shellPath) | quote }}
-{{ $opacity = (promptString "WARNING: windows opacity, choose between 0.1 and 1.0" ($opacity | toString)) }}
-{{ $opacityInactive = (promptString "WARNING: inactive windows opacity, choose between 0.1 and 1.0" ($opacityInactive | toString)) }}
-{{ $dimInactive = (promptBool "WARNING: dim inactive windows" $dimInactive) }}
-{{ if $dimInactive }}
-{{ $dimStrength = (promptString "WARNING: dim inactive windows stregth, choose between 0.1 and 1.0" ($dimStrength | toString)) }}
-# {{ $wallpaperPath = (promptString "WARNING: path to wallpaper" ($wallpaperPath | toString)) }}
 {{ end }}
 
 # Set user information
@@ -1608,18 +1616,25 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 
 # Define terminal, DE like labwc env like tabs width, opacity, etc.
 [data.env]
-	fontsList = ["FiraCode", "Iosevka", "IosevkaTerm", "MartianMono", "RobotoMono", "JetBrainsMono", "IntelOneMono"]
-	font = "JetBrainsMono Nerd Font"
+	tabs = {{ $tabs }}
+	shellPath = {{ $shellPath }}
+
+# TODO: full rewokr required to dict of variables
+# Define terminal and OS / apps theme configuration
+[data.theme]
+	name = {{ $themeName | quote }}
+	variant = {{ $themeVariant | quote }}
+	darkMode = {{ $themeDarkMode }}
+	blackout = {{ $themeBlackout }}
+	font = {{ $font | quote }}
+	fontSize = {{ $fontSize }}
 	fontNormal = "Regular"
 	fontBold = "Regular Bold"
 	fontItalic = "Regular Italic"
 	fontBoldItalic = "Regular Italic"
-	fontSize = 15
 	fontBoldBright = true
 	cols = 120
 	rows = 32
-	tabs = {{ $tabs }}
-	shellPath = {{ $shellPath }}
 	opacity = {{ (float64 $opacity) }}
 	opacityInactive = {{ (float64 $opacityInactive) }}
 	dimInactive = {{ $dimInactive }}
@@ -1629,24 +1644,7 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 {{ else }}
 	blur = 0
 {{ end}}
-
-# TODO: full rewokr required to dict of variables
-# Define terminal and OS / apps theme configuration
-[data.theme]
-	name = {{ $themeName | quote }}
-	variant = {{ $themeVariant | quote }}
-	darkMode = {{ $themeDarkMode }}
-	blackout = {{ $themeBlackout }}
-	font = "JetBrainsMono Nerd Font Propo"
-	fontSize = 10
-
-# Define user fonts location for macOS and Linux
-[data.fonts]
-{{ if eq .chezmoi.os "darwin" }}
-	fontDir = {{ (joinPath .chezmoi.homeDir "Library/Fonts") | quote }}
-{{ else if eq .chezmoi.os "linux" }}
-	fontDir = {{ (joinPath .chezmoi.homeDir ".local/share/fonts") | quote }}
-{{ end }}
+	wallpaperPath = {{ $wallpaperPath | quote }}
 
 # Define macOS homebrew location
 {{ if eq .chezmoi.os "darwin" }}

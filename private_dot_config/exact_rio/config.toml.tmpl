@@ -14,7 +14,7 @@ confirm-before-quit = false
 
 copy-on-select = true
 
-draw-bold-text-with-light-colors = {{ .env.fontBoldBright }}
+draw-bold-text-with-light-colors = {{ .theme.fontBoldBright }}
 
 ignore-selection-foreground-color = false
 
@@ -47,8 +47,8 @@ trail-cursor = true
 width = 800
 height = 600
 mode = "windowed"
-opacity = {{ .env.opacity }}
-{{ if lt (.env.opacity | float64) 1.0 }}
+opacity = {{ .theme.opacity }}
+{{ if lt (.theme.opacity | float64) 1.0 }}
 blur = true
 {{ else }}
 blur = false
@@ -67,9 +67,9 @@ ime-cursor-positioning = true
 
 [fonts]
 use-drawable-chars = true
-family = "{{ .env.font }}"
+family = "{{ .theme.font }}"
 hinting = true
-size = {{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .env.fontSize) 10 }}{{ 4 | sub .env.fontSize }}{{ else }}{{ .env.fontSize }}{{ end }}{{ else }}{{ .env.fontSize }}{{ end }}
+size = {{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}
 
 disable-warnings-not-found = true
 
@@ -78,7 +78,7 @@ clickable = true
 hide-if-single = true
 use-current-path = true
 use-split = true
-unfocused-split-opacity = {{ if ge (float64 (0.2 | sub .env.opacity)) 0.1 }}{{ 0.2 | sub .env.opacity }}{{ else }}{{ .env.opacity }}{{ end }}
+unfocused-split-opacity = {{ if ge (float64 (0.2 | sub .theme.opacity)) 0.1 }}{{ 0.2 | sub .theme.opacity }}{{ else }}{{ .theme.opacity }}{{ end }}
 
 [shell]
 program = "{{ .env.shellPath }}"

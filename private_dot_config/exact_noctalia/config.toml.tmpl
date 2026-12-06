@@ -22,8 +22,8 @@ position = "bottom"
 radius = 0
 shadow = false
 start = [ "launcher", "workspaces" ]
-font_family = {{ .env.font | quote }}
-background_opacity = {{ .env.opacity }}
+font_family = {{ .theme.font | quote }}
+background_opacity = {{ .theme.opacity }}
 capsule_radius = 0
 
 [battery.device."/org/freedesktop/UPower/devices/battery_hidpp_battery_0"]
@@ -37,7 +37,7 @@ icon_size = 32
 magnification = false
 radius = 0
 shadow = false
-background_opacity = {{ .env.opacity }}
+background_opacity = {{ .theme.opacity }}
 
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
@@ -90,7 +90,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1" ]
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
         background_color = "surface_container"
-        background_opacity = {{ .env.opacity }}
+        background_opacity = {{ .theme.opacity }}
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -117,7 +117,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1" ]
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
         background_color = "surface_container"
-        background_opacity = {{ .env.opacity }}
+        background_opacity = {{ .theme.opacity }}
         background_radius = 12.0
         center_password_text = false
         input_opacity = 1.0
@@ -132,10 +132,10 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1" ]
         show_weather = true
 
 [notification]
-background_opacity = {{ .env.opacity }}
+background_opacity = {{ .theme.opacity }}
 
 [osd]
-background_opacity = {{ .env.opacity }}
+background_opacity = {{ .theme.opacity }}
 orientation = "vertical"
 position = "top_right"
 position_vertical = "top_right"
@@ -150,7 +150,7 @@ enabled = [
 
 [shell]
 corner_radius_scale = 0.0
-font_family = {{ .env.font | quote }}
+font_family = {{ .theme.font | quote }}
 telemetry_enabled = false
 settings_show_advanced = true
 settings_window_translucent = false

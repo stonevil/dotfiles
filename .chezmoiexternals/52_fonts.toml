@@ -1,15 +1,13 @@
 # vim:ft=toml
 
 {{ if .tags.terminalEmulators.enabled }}
-	{{ range .env.fontsList }}
-		{{ if eq $.chezmoi.os "darwin" -}}
-		["Library/Fonts/{{ . }}"]
-		{{ else if eq $.chezmoi.os "linux" }}
-		[".local/share/fonts/{{ . }}"]
-		{{ end }}
-		type = "archive"
-		refreshPeriod = "24h"
-		url = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/{{ . }}.zip"
-		include = ["*.ttf", "*.otf"]
+	{{ if eq $.chezmoi.os "darwin" -}}
+	["Library/Fonts/{{ .theme.font }}"]
+	{{ else if eq $.chezmoi.os "linux" }}
+	[".local/share/fonts/{{ .theme.font }}"]
 	{{ end }}
+	type = "archive"
+	refreshPeriod = "24h"
+	url = "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/{{ .theme.font }}.zip"
+	include = ["*.ttf", "*.otf"]
 {{ end }}

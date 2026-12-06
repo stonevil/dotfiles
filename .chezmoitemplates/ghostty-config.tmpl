@@ -10,8 +10,8 @@ env=TERM=xterm-256color
 
 theme = current
 
-font-family = {{ .env.font | quote }}
-font-size = {{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .env.fontSize) 10 }}{{ 4 | sub .env.fontSize }}{{ else }}{{ .env.fontSize }}{{ end }}{{ else }}{{ .env.fontSize }}{{ end }}
+font-family = {{ .theme.font | quote }}
+font-size = {{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}
 font-thicken = true
 
 cursor-style = block
@@ -21,15 +21,15 @@ mouse-reporting = true
 scroll-to-bottom = keystroke, no-output
 cursor-click-to-move = true
 
-background-opacity = {{ .env.opacity }}
+background-opacity = {{ .theme.opacity }}
 background-opacity-cells = true
-{{ if lt (.env.opacity | float64) 1.0 -}}
+{{ if lt (.theme.opacity | float64) 1.0 -}}
 {{ if eq .chezmoi.os "darwin" -}}
 background-blur = macos-glass-regular
 {{ else }}
 background-blur = true
 {{ end -}}
-background-blur-radius = {{ .env.blur }}
+background-blur-radius = {{ .theme.blur }}
 {{ else }}
 background-blur = false
 {{ end -}}
@@ -95,8 +95,8 @@ window-inherit-working-directory = true
 tab-inherit-working-directory = true
 split-inherit-working-directory = true
 
-window-height = {{ if .tags.thinkpad.enabled }}{{ if ge (20 | sub .env.rows) 10 }}{{ 20 | sub .env.rows }}{{ else }}{{ .env.rows }}{{ end }}{{ else }}{{ .env.rows }}{{ end }}
-window-width = {{ if .tags.thinkpad.enabled }}{{ if ge (5 | sub .env.cols) 10 }}{{ 5 | sub .env.cols }}{{ else }}{{ .env.cols }}{{ end }}{{ else }}{{ .env.cols }}{{ end }}
+window-height = {{ if .tags.thinkpad.enabled }}{{ if ge (20 | sub .theme.rows) 10 }}{{ 20 | sub .theme.rows }}{{ else }}{{ .theme.rows }}{{ end }}{{ else }}{{ .theme.rows }}{{ end }}
+window-width = {{ if .tags.thinkpad.enabled }}{{ if ge (5 | sub .theme.cols) 10 }}{{ 5 | sub .theme.cols }}{{ else }}{{ .theme.cols }}{{ end }}{{ else }}{{ .theme.cols }}{{ end }}
 
 window-save-state = never
 window-step-resize = false
