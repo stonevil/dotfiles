@@ -203,7 +203,7 @@ EOF
 	{{ if (eq .tags.thinkpad.enabled true) }}
 sudo sh -c 'cat > /etc/modprobe.d/iwlwifi.conf' << EOF
 options iwlwifi power_save=1
-options iwlmvm power_scheme=3
+# options iwlmvm power_scheme=3
 EOF
 
 # NetworkManager power save
@@ -222,7 +222,7 @@ EOF
 # NetworkManager power save
 sudo sh -c 'cat > /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf' << EOF
 [connection]
-wifi.powersave=2
+wifi.powersave=1
 EOF
 	{{ end }}
 
