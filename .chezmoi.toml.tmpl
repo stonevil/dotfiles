@@ -1256,6 +1256,9 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 
 [data.tags.messengers]
 	enabled = {{ $messengers }}
+	darwin = [
+		"signal",
+	]
 	arch = [
 		"extra/discord",
 		"extra/konversation",
