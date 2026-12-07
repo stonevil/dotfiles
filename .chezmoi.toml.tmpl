@@ -56,6 +56,7 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 {{ $opacityInactive := float64 0.7 }}
 {{ $dimInactive := false }}
 {{ $dimStrength := float64 0.5 }}
+# Nerd Font will be automatically downloaded and installed in user space. You can use on official Nerdy Fonts.
 {{ $fontsList := list "FiraCode" "Iosevka" "MartianMono" "RobotoMono" "JetBrainsMono" "IntelOneMono" }}
 {{ $font := "JetBrainsMono" }}
 {{ $fontSize := 15 }}
