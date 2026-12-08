@@ -69,7 +69,7 @@ ime-cursor-positioning = true
 use-drawable-chars = true
 family = "{{ print .theme.font " Nerd Font" }}"
 hinting = true
-size = {{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}
+size = {{ .theme.fontSize }}
 
 disable-warnings-not-found = true
 

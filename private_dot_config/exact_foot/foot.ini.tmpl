@@ -14,7 +14,7 @@ term=xterm-256color
 # title=foot
 # locked-title=no
 
-font={{ print .theme.font " Nerd Font" }}:weight={{ .theme.fontNormal }}:size={{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}
+font={{ print .theme.font " Nerd Font" }}:weight={{ .theme.fontNormal }}:size={{ .theme.fontSize }}
 # font-size-adjustment=0.5
 # line-height=<font metrics>
 # letter-spacing=0

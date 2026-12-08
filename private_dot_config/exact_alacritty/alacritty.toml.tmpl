@@ -43,7 +43,7 @@ TERM = "xterm-256color"
 
 [font]
 builtin_box_drawing = true
-size = {{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}
+size = {{ .theme.fontSize }}
 
 [font.offset]
 x = 0

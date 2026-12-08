@@ -35,31 +35,31 @@ vim:ft=xml.gotexttmpl
 		<dropShadowsOnTiled>no</dropShadowsOnTiled>
 		<font place="ActiveWindow">
 			<name>{{ print .theme.font " Nerd Font" }}</name>
-			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (5 | sub .theme.fontSize) 10 }}{{ 5 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
+			<size>{{ .theme.fontSize }}
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="InactiveWindow">
 			<name>{{ print .theme.font " Nerd Font" }}</name>
-			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (5 | sub .theme.fontSize) 10 }}{{ 5 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
+			<size>{{ .theme.fontSize }}
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="MenuHeader">
 			<name>{{ print .theme.font " Nerd Font" }}</name>
-			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (5 | sub .theme.fontSize) 10 }}{{ 5 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
+			<size>{{ .theme.fontSize }}
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="MenuItem">
 			<name>{{ print .theme.font " Nerd Font" }}</name>
-			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (5 | sub .theme.fontSize) 10 }}{{ 5 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
+			<size>{{ .theme.fontSize }}
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>
 		<font place="OnScreenDisplay">
 			<name>{{ print .theme.font " Nerd Font" }}</name>
-			<size>{{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (5 | sub .theme.fontSize) 10 }}{{ 5 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}</size>
+			<size>{{ .theme.fontSize }}
 			<slant>normal</slant>
 			<weight>normal</weight>
 		</font>

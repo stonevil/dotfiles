@@ -30,7 +30,7 @@
 *xterm.vt100.geometry: {{ if .tags.thinkpad.enabled }}{{ if ge (20 | sub .theme.cols) 10 }}{{ 20 | sub .theme.cols }}{{ else }}{{ .theme.cols }}{{ end }}{{ else }}{{ .theme.cols }}{{ end }}x{{ if .tags.thinkpad.enabled }}{{ if ge (5 | sub .theme.rows) 10 }}{{ 5 | sub .theme.rows }}{{ else }}{{ .theme.rows }}{{ end }}{{ else }}{{ .theme.rows }}{{ end }}
 
 *xterm*faceName: {{ print .theme.font " Nerd Font" }} ! xft:monospace
-*xterm*faceSize: {{ if or (.tags.zephyrus.enabled) (.tags.thinkpad.enabled) }}{{ if ge (4 | sub .theme.fontSize) 10 }}{{ 4 | sub .theme.fontSize }}{{ else }}{{ .theme.fontSize }}{{ end }}{{ else }}{{ .theme.fontSize }}{{ end }}
+*xterm*faceSize: {{ .theme.fontSize }}
 
 ! Copy / Paste bindings
 *vt100*translations: #override \n\
