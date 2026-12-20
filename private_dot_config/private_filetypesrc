@@ -1,2 +1,3 @@
 [EmbedSettings]
 embed-audio/mp4=false
+embed-image/avif=false
