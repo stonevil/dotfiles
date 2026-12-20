@@ -1352,29 +1352,10 @@ scriptTempDir = {{ (joinPath .chezmoi.homeDir ".tmp") | quote }}
 	]
 	arch = [
 		"extra/dnsmasq",
-		"extra/virt-manager",
+		"aur/quickmenu",
 	]
 	fedora = [
 		"dnsmasq",
-		"virt-manager",
-	]
-	post.arch = [
-		"sudo usermod -a -G libvirt-qemu ${USER}",
-		"sudo systemctl enable --now libvirtd.service",
-		"sudo systemctl enable --now libvirtd.socket",
-	]
-	remove.arch = [
-		"sudo systemctl disable --now libvirtd.service",
-		"sudo systemctl disable --now libvirtd.socket",
-	]
-	post.fedora = [
-		"sudo usermod -a -G libvirt-qemu ${USER}",
-		"sudo systemctl enable --now libvirtd.service",
-		"sudo systemctl enable --now libvirtd.socket",
-	]
-	remove.fedora = [
-		"sudo systemctl disable --now libvirtd.service",
-		"sudo systemctl disable --now libvirtd.socket",
 	]
 
 [data.tags.tor]
