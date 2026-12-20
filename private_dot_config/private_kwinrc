@@ -29,6 +29,7 @@ BlurStrength=6
 BorderActivate=9
 
 [MouseBindings]
+CommandAll3=Activate, raise and move
 DoubleClickBorderToMaximize=false
 
 [Plugins]
@@ -313,7 +314,7 @@ PerOutputVirtualDesktops=true
 TitlebarDoubleClickCommand=Maximize (vertical only)
 
 [Xwayland]
-Scale=1.7
+Scale=2
 
 [org.kde.kdecoration2]
 library=org.kde.breeze

@@ -106,7 +106,7 @@ ForegroundVisited=127,140,141
 
 [General]
 ColorScheme=BreezeBlack
-ColorSchemeHash=b074ada067b026ca75e046886d80c1abc61ce785
+ColorSchemeHash=6d2b0deef9c8470b1ff7d46e887a6393e2ffca7b
 TerminalApplication=foot
 TerminalService=foot.desktop
 
@@ -114,10 +114,12 @@ TerminalService=foot.desktop
 Theme=breeze-dark
 
 [KDE]
-AnimationDurationFactor=0.17677669529663687
+AnimationDurationFactor=0.5
 LookAndFeelPackage=org.kde.breezedark.desktop
 ShowDeleteCommand=false
-widgetStyle=qt6ct-style
+contrast=4
+frameContrast=0.2
+widgetStyle=Breeze
 
 [KFileDialog Settings]
 Allow Expansion=false
@@ -139,9 +141,6 @@ View Style=DetailTree
 [PreviewSettings]
 EnableRemoteFolderThumbnail=false
 MaximumRemoteSize=0
-
-[UiSettings]
-ColorScheme=BreezeDark
 
 [WM]
 activeBackground=0,0,0
