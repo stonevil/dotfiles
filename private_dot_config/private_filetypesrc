@@ -1,4 +1,6 @@
 [EmbedSettings]
 embed-application/epub+zip=false
+embed-application/yaml=false
 embed-audio/mp4=false
 embed-image/avif=false
+embed-text/plain=false
