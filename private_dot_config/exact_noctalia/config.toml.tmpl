@@ -9,13 +9,16 @@ end = [
     "keyboard_layout",
     "status",
     "tray",
-    "caffeine",
+    "caffeine_plus",
     "volume",
     "notifications",
     "bluetooth",
     "network",
     "printer",
     "battery",
+{{ if .tags.zephyrus.enabled -}}
+    "rog_control",
+{{ end -}}
     "session"
 ]
 position = "bottom"
@@ -23,7 +26,6 @@ radius = 0
 shadow = false
 start = [ "launcher", "workspaces" ]
 font_family = {{ print .theme.font " Nerd Font" | quote }}
-
 background_opacity = {{ .theme.opacity }}
 capsule_radius = 0
 
@@ -147,6 +149,10 @@ enabled = [
     "yocraft/battery-widget",
     "grassyloki/kwallet-secrets",
     "andrewdems/printers",
+{{ if .tags.zephyrus.enabled -}}
+    "genuinemoron/rog-control",
+{{ end -}}
+    "jonfriesen/caffeinate-plus"
 ]
 
 [shell]
@@ -206,3 +212,12 @@ type = "aristides/udiskie:status"
 
 [widget.workspaces]
 max_label_chars = 5
+
+{{ if .tags.zephyrus.enabled -}}
+[widget.rog_control]
+show_label = true
+type = "genuinemoron/rog-control:bar"
+{{ end -}}
+
+[widget.caffeine_plus]
+type = "jonfriesen/caffeinate-plus:caffeine"
